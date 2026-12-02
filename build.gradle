@@ -163,6 +163,19 @@ jar.dependsOn(copyToLib)
 
 test {
     useJUnit()
+
+    // Keep the test JVM independent of the developer's or CI's AWS settings. The AWS SDK reads
+    // these variables directly, so client tests could otherwise fail depending on the host
+    // environment (tests isolate the matching system properties and config files themselves).
+    [
+        'AWS_REQUEST_CHECKSUM_CALCULATION',
+        'AWS_RESPONSE_CHECKSUM_VALIDATION',
+        'AWS_PROFILE',
+        'AWS_CONFIG_FILE',
+        'AWS_SHARED_CREDENTIALS_FILE',
+        'AWS_ENDPOINT_URL',
+        'AWS_ENDPOINT_URL_S3'
+    ].each { environment.remove(it) }
     
     // Java 17+ module access
     jvmArgs = [
