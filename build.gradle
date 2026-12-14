@@ -134,13 +134,13 @@ dependencies {
 
 // task to copy plugin libs to output/lib dir
 task copyToLib(type: Copy) {
-    into "$buildDir/output/lib"
+    into layout.buildDirectory.dir("output/lib")
     from configurations.pluginLibs
 }
 
 
 jar {
-    from "$buildDir/output"
+    from layout.buildDirectory.dir("output")
     manifest {
         def libList = configurations.pluginLibs.collect{'lib/'+it.name}.join(' ')
         attributes 'Rundeck-Plugin-Name': 'S3 Log Plugin'
